@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 354 82% 50%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 354 82% 50%;
+    --radius: 0.75rem;
+    --chart-1: 354 82% 50%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 354 82% 50%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 354 82% 50%;
+  }
+
+  .dark {
+    /* Richer, slightly warm dark — feels premium, not cold */
+    --background: 0 0% 4.3%;
+    --foreground: 0 0% 97%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 97%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 97%;
+    --primary: 354 82% 56%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 97%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 58%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 97%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 13%;
+    --input: 0 0% 13%;
+    --ring: 354 82% 56%;
+    --chart-1: 354 82% 56%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 354 82% 56%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 13%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 13%;
+    --sidebar-ring: 354 82% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Let Lenis handle scroll behaviour — don't fight it */
+    scroll-behavior: auto;
+    font-size: 16px;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(232, 25, 44, 0.18);
+    color: #E8192C;
+  }
+
+  /* Better focus ring */
+  :focus-visible {
+    outline: 2px solid #E8192C;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-black/20 backdrop-blur-xl border border-white/5;
+  }
+
+  .glass-card {
+    @apply bg-white/90 dark:bg-white/[0.04] backdrop-blur-xl border border-white/25 dark:border-white/[0.08];
+  }
+
+  /* Elevated glass for modals / dropdowns */
+  .glass-elevated {
+    @apply bg-white/95 dark:bg-zinc-900/95 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-premium;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #E8192C 0%, #FF4D5E 50%, #E8192C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-silver {
+    background: linear-gradient(135deg, #c8c8c8 0%, #ffffff 45%, #b0b0b0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-gold {
+    background: linear-gradient(135deg, #d4a017 0%, #f5d76e 50%, #c8960f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .aurora-bg {
+    background: linear-gradient(
+      135deg,
+      rgba(232, 25, 44, 0.15) 0%,
+      rgba(255, 45, 66, 0.05) 30%,
+      rgba(232, 25, 44, 0.0) 60%,
+      rgba(10, 10, 10, 0) 100%
+    );
+  }
+
+  .mesh-gradient {
+    background-image: radial-gradient(
+        at 40% 20%,
+        rgba(232, 25, 44, 0.15) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 0%,
+        rgba(255, 45, 66, 0.1) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 50%,
+        rgba(232, 25, 44, 0.05) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 80% 50%,
+        rgba(196, 16, 32, 0.08) 0px,
+        transparent 50%
+      ),
+      radial-gradient(
+        at 0% 100%,
+        rgba(232, 25, 44, 0.12) 0px,
+        transparent 50%
+      );
+  }
+
+  .noise-overlay {
+    position: relative;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, #E8192C, #FF2D42, #E8192C);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .glow-border:hover::after {
+    opacity: 1;
+  }
+
+  .magnetic-btn {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  .product-card {
+    @apply relative overflow-hidden rounded-2xl bg-white dark:bg-white/5 border border-gray-100 dark:border-white/10 transition-all duration-500;
+  }
+
+  .product-card:hover {
+    @apply shadow-premium-red -translate-y-1;
+  }
+
+  .product-card:hover .product-card-image {
+    @apply scale-110;
+  }
+
+  .product-card-image {
+    @apply transition-transform duration-700 ease-out;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08];
+  }
+
+  /* Overline label above section headings */
+  .section-label {
+    @apply text-xs font-bold text-brand-red uppercase tracking-[0.18em] block mb-3;
+  }
+
+  .container-custom {
+    @apply max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red text-white font-semibold px-6 py-3 transition-all duration-300 hover:bg-brand-red-dark hover:shadow-brand-glow active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-transparent border border-border text-foreground font-semibold px-6 py-3 transition-all duration-300 hover:bg-muted active:scale-95;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 dark:from-gray-800 dark:via-gray-700 dark:to-gray-800 bg-[length:200%_100%] rounded-lg;
+  }
+
+  .spotlight {
+    background: radial-gradient(
+      ellipse 80% 80% at 50% -20%,
+      rgba(232, 25, 44, 0.15),
+      rgba(255, 255, 255, 0)
+    );
+  }
+
+  .dark .spotlight {
+    background: radial-gradient(
+      ellipse 80% 80% at 50% -20%,
+      rgba(232, 25, 44, 0.2),
+      rgba(0, 0, 0, 0)
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
